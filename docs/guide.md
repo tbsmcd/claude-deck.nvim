@@ -20,6 +20,7 @@ This guide assumes the settings below. If your own `init.lua` differs, read the 
 | fzf-lua, nvim-tree.lua | Installed (used for the split keys in the lists, directory browsing, and the focus mode tree) | Your own plugin setup |
 | `laststatus` | `2` (a statusline per window; with `3`, the second line moves into the winbar) | Your own `init.lua` |
 | `dir_roots` | `{ "~/repos" }` (the place offered by `<leader>cd`) | The plugin's `opts` |
+| `notify.enabled` | `true` (notifications are off by default) | The plugin's `opts` |
 | `terminal-notifier` | Installed (so that clicking a notification on macOS brings back the terminal app) | `brew install terminal-notifier` |
 
 Everything else (the renderer, the notification delay, `<C-q>` and `<C-]>`, and so on) is left at the plugin's defaults.
@@ -39,6 +40,7 @@ vim.opt.laststatus = 2
     "tbsmcd/claude-deck.nvim",
     opts = {
         dir_roots = { "~/repos" },
+        notify = { enabled = true },
     },
 },
 
@@ -127,6 +129,8 @@ Once you send it, the status becomes Running, and after a while it becomes Waiti
 ![Needs you status. Claude has stopped to ask a question with choices](images/guide/en/needs-you.webp)
 
 ### Get notified
+
+Notifications are off by default. Turn them on with `notify = { enabled = true }`.
 
 If Claude stops while you are doing something else, you get a desktop notification. Clicking it brings the terminal app (iTerm2, for example) to the front.
 
@@ -265,6 +269,8 @@ With `ct open`, Claude opens a file in the editor of focus mode for you: just as
 ![Claude in #2 reporting on the work in #1 with ct list and ct read](images/guide/en/ct.webp)
 
 ## 8. How notifications work
+
+Notifications are off by default. Turn them on with `notify = { enabled = true }`.
 
 A notification is sent when the status becomes Waiting or Needs you. It is not sent in these cases:
 

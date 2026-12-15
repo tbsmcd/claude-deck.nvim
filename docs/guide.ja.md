@@ -20,6 +20,7 @@
 | fzf-lua、nvim-tree.lua | 入っている（一覧の分割キー、ディレクトリのたどり、集中モードのツリーに使う） | ユーザー自身のプラグイン設定 |
 | `laststatus` | `2`（window ごとのステータスライン。`3` にすると 2 行目は winbar にまとまる） | ユーザー自身の `init.lua` |
 | `dir_roots` | `{ "~/repos" }`（`<leader>cd` の候補にする場所） | プラグインの `opts` |
+| `notify.enabled` | `true`（通知は既定で off） | プラグインの `opts` |
 | `terminal-notifier` | インストール済み（macOS で通知のクリックからターミナルに戻るため） | `brew install terminal-notifier` |
 
 このほかの設定（表示方式、通知の遅延、`<C-q>` と `<C-]>` など）は、プラグインの既定値のままです。
@@ -39,6 +40,7 @@ vim.opt.laststatus = 2
     "tbsmcd/claude-deck.nvim",
     opts = {
         dir_roots = { "~/repos" },
+        notify = { enabled = true },
     },
 },
 
@@ -130,6 +132,8 @@ Waiting は「Claude があなたの番だと言っている」状態です。�
 
 
 ### 通知を受け取る
+
+通知は既定で off です。`notify = { enabled = true }` で有効にします。
 
 ほかの作業をしている間に Claude が止まると、デスクトップ通知が届きます。通知をクリックすると、ターミナルアプリ（iTerm2 など）が前面に出ます。
 
@@ -274,6 +278,8 @@ Claude Code の画面から流れてしまった会話は、Neovim の普通の�
 
 
 ## 8. 通知の仕組み
+
+通知は既定で off です。`notify = { enabled = true }` で有効にします。
 
 通知は、状態が Waiting か Needs you になったときに送られます。ただし次の場合は送りません。
 
