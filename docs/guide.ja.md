@@ -72,7 +72,7 @@ end
 claude-deck.nvim は、Neovim のターミナルで Claude Code を複数同時に動かし、それぞれの状態をひと目で分かるようにするプラグインです。
 
 - ターミナルごとに「番号・状態・タスク名」が色付きで表示される
-- Claude が入力待ちや確認待ちになると、デスクトップに通知が届く
+- Claude が入力待ちや確認待ちになると、デスクトップに通知が届く（有効にした場合）
 - ターミナルを閉じても Claude は裏で動き続け、あとから呼び戻せる
 - コードを見ながら Claude に相談するための集中モードがある
 - ターミナルの中の Claude が、ほかのターミナルの会話を読める
@@ -292,7 +292,7 @@ macOS では、`terminal-notifier` が入っていると、通知のクリック
 
 | 症状 | 確認すること |
 |---|---|
-| 通知が来ない | `:checkhealth claude-deck` で通知の方法を確認する。macOS ではシステム設定の「通知」で `terminal-notifier` を許可する |
+| 通知が来ない | `notify = { enabled = true }` を設定しているか確認する。次に `:checkhealth claude-deck` で通知の方法を確認する。macOS ではシステム設定の「通知」で `terminal-notifier` を許可する |
 
 
 | 状態が Running のまま変わらない | Claude を中断したあとは、次のプロンプトを送るまで Running のままです（仕様） |

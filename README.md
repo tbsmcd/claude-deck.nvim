@@ -227,6 +227,8 @@ The `snapshot` option controls the files: `enabled = false` stops writing (resto
 | Needs you | Claude is blocked in the middle of a task until you answer (permission prompt, question) | `Notification` | yes |
 | Exited | The Claude process has exited | process exited | |
 
+Notifications are sent only with `notify.enabled = true` (off by default).
+
 "Waiting" does not mean that Claude is queued or about to run: nothing happens until you send a prompt.
 
 By default (when `cli.enabled`, `cli.system_prompt` and `cli.auto_title` are all on), Claude names its terminal with `ct title` once it understands the task (see [below](#ct-command-for-claude)). Until then, the task title is the beginning of the first prompt (slash commands are ignored). A title you set with `rename()` takes precedence: Claude does not change it unless you ask. `/clear` resets the title, except one you set with `rename()`.

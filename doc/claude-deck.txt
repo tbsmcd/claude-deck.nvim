@@ -20,7 +20,7 @@ CONTENTS                                                  *claude-deck-contents*
 claude-deck.nvim runs Claude Code in Neovim terminals. Each terminal
 shows its id, status and task title in the winbar, its cwd and session id
 in the statusline, sends a desktop
-notification when it waits for you, and lets Claude inspect the other
+notification (when enabled) when it waits for you, and lets Claude inspect the other
 terminals with the `ct` command.
 
 Requires Neovim 0.11 or later and `claude` on PATH. The hook script and

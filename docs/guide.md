@@ -72,7 +72,7 @@ end
 claude-deck.nvim runs several Claude Code sessions at once in Neovim terminals and lets you see the state of each one at a glance.
 
 - Each terminal shows its number, status and task title, colored by status
-- You get a desktop notification when Claude is waiting for input or for your answer
+- You get a desktop notification (when enabled) when Claude is waiting for input or for your answer
 - Closing a terminal does not stop Claude: it keeps running in the background, and you can bring it back later
 - Focus mode lets you talk to Claude while looking at your code
 - Claude in one terminal can read the conversations in the other terminals
@@ -283,7 +283,7 @@ On macOS, if `terminal-notifier` is installed, clicking a notification brings yo
 
 | Symptom | What to check |
 |---|---|
-| No notifications | Check the notification method with `:checkhealth claude-deck`. On macOS, allow `terminal-notifier` under "Notifications" in System Settings |
+| No notifications | Check that you set `notify = { enabled = true }`. Then check the notification method with `:checkhealth claude-deck`. On macOS, allow `terminal-notifier` under "Notifications" in System Settings |
 | The status stays Running | After you interrupt Claude, it stays Running until you send the next prompt (by design) |
 | Claude does not stop when I press `<Esc>` | You mapped `<Esc>` to something else in Neovim. Use `<C-]>` |
 | The task title disappeared | `/clear` in Claude removes the title Claude set. A title you set yourself stays |

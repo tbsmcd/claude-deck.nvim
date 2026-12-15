@@ -19,7 +19,7 @@
 
 claude-deck.nvim は、Neovim のターミナルで Claude Code を動かすプラグイン
 です。各ターミナルは winbar に番号・状態・タスク名を、ステータスラインに
-cwd と session id を表示します。入力を待っているときはデスクトップ通知を
+cwd と session id を表示します。入力を待っているときは（有効にした場合）デスクトップ通知を
 送り、`ct` コマンドで Claude が他のターミナルの様子を確認できます。
 
 Neovim 0.11 以降と、PATH にある `claude` が必要です。フックスクリプトと

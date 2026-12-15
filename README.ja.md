@@ -227,6 +227,8 @@ Claude Code の会話そのものは、クラッシュしても Claude Code 自�
 | Needs you | 作業の途中で、あなたの回答（許可の確認や質問への返答）を待って止まっている | `Notification` | あり |
 | Exited | Claude のプロセスが終了した | プロセスの終了 | |
 
+通知は `notify.enabled = true` のときだけ送られます（既定は off）。
+
 「Waiting」は、Claude が実行の順番を待っているという意味ではありません。あなたがプロンプトを送るまで、何も進みません。
 
 既定では（`cli.enabled`、`cli.system_prompt`、`cli.auto_title` がすべて有効なとき）、タスク名は Claude がタスクを把握した時点で `ct title` で付けます（[後述](#claude-用の-ct-コマンド)）。それまでは最初のプロンプトの先頭部分を使います（スラッシュコマンドは使いません）。`rename()` で自分で付けた名前が優先され、頼まない限り Claude は変更しません。`/clear` するとタスク名はリセットされますが、`rename()` で付けた名前は残ります。
