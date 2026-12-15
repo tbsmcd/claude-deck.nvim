@@ -9,5 +9,6 @@
 ## Development
 
 - Run `sh tests/smoke.sh` before committing; all tests must pass.
+- `tests/smoke.sh` is POSIX sh (`/bin/sh` is dash on Ubuntu and bash 3.2 on macOS): do not use bash-only syntax such as `${@:2}`, `[[ ]]` or arrays.
 - Run `nvim --headless --clean -c "helptags doc" -c "qa"` to check the help files, then delete the generated `doc/tags` and `doc/tags-ja` (they are not committed).
 - Do not add attribution trailers (e.g. `Co-Authored-By`) to commits.
