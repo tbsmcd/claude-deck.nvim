@@ -730,7 +730,7 @@ check "permissions do not allow ct spawn" "$(lua 'tostring(require("claude-deck.
 check "system prompt tells about ct spawn" "$(cat "$TEST_OUT/args.$MT")" '`ct spawn --title <title>'
 
 # Per-terminal orchestration flag, ct orchestrate, PreToolUse hook
-ct_as() { NVIM="$SOCK" CLAUDE_DECK_ID="$1" bin/ct "${@:2}" 2>&1; }
+ct_as() { _id=$1; shift; NVIM="$SOCK" CLAUDE_DECK_ID="$_id" bin/ct "$@" 2>&1; }
 pre() { # id, command: the stdout of the PreToolUse hook
     printf '{"tool_name":"Bash","tool_input":{"command":"%s"}}' "$2" | NVIM="$SOCK" CLAUDE_DECK_ID="$1" bin/claude-deck-hook PreToolUse
 }
