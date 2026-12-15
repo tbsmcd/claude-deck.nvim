@@ -363,6 +363,9 @@ Waiting は、Claude が応答を終えて次のプロンプトを待ってい�
 Neovim にフォーカスがあり、今の window にそのターミナルが表示されていて、
 macOS ではさらにターミナルアプリが最前面にあるときは、通知を出しません。
 
+通知は既定で off です。有効にするには `notify = { enabled = true }` を指定
+します。
+
 通知は少し遅らせて（`notify.delay`、既定は 2 秒）送ります。その間に Claude
 が動き出した場合は、通知を送りません。バックグラウンドの処理を待つために
 Claude がいったん応答を終え、処理が終わると自動で再開する場合に備えたもの
@@ -606,7 +609,8 @@ orchestration を求めた場合（たとえば /orchestrate）を除き、自�
                           ディレクトリ
     zoxide                zoxide のディレクトリも候補にする（既定: true）
     labels                各状態と `untitled` の表示名
-    notify.enabled        （既定: true）
+    notify.enabled        （既定: false）true にするとデスクトップ通知を
+                          出します
     notify.states         （既定: { "waiting", "attention" }）
     notify.skip_when_watching  （既定: true）
     notify.delay          送るまでの待ち時間（ミリ秒）。0 ですぐに送る

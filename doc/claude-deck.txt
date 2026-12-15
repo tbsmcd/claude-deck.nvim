@@ -354,6 +354,9 @@ takes precedence. `/clear` resets the title, except one set with rename().
 A notification is skipped when Neovim has focus, the current window shows
 that terminal and, on macOS, the terminal app is the frontmost app.
 
+Notifications are off by default; set `notify = { enabled = true }` to turn
+them on.
+
 Notifications are sent after a short delay (`notify.delay`, 2 seconds by
 default). If Claude resumes in the meantime, nothing is sent. This covers
 Claude finishing its turn while it waits for a background process and
@@ -595,7 +598,8 @@ succeeded.
     dir_roots             directories whose children `pick_dir()` offers
     zoxide                also offer zoxide directories  (default: true)
     labels                text for each status and `untitled`
-    notify.enabled        (default: true)
+    notify.enabled        (default: false) set true to turn on desktop
+                          notifications
     notify.states         (default: { "waiting", "attention" })
     notify.skip_when_watching  (default: true)
     notify.delay          milliseconds to wait before sending; 0 sends at

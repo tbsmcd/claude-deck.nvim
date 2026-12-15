@@ -10,7 +10,7 @@
 Run multiple [Claude Code](https://docs.claude.com/en/docs/claude-code) sessions side by side in Neovim terminals, and always know which one needs you. Think of it as a deck: one place where all your sessions are laid out in view.
 
 - **Status at a glance**: each terminal shows its id, status and task title in the winbar (colored per status), and its cwd and session id in the statusline
-- **Desktop notifications** when a session finishes or asks for permission (skipped for the terminal you are looking at)
+- **Desktop notifications** (off by default; enable with `notify = { enabled = true }`) when a session finishes or asks for permission (skipped for the terminal you are looking at)
 - **Many sessions**: split right / below, hide with `:q` (the session keeps running), bring back from a picker
 - **Survives a crash**: the terminals are recorded in snapshot files, and `:ClaudeDeck restore` resumes their sessions after Neovim died
 - **Open in any directory** from a directory picker
@@ -244,6 +244,8 @@ A terminal started by `ct spawn` shows its parent before its own id (`#6›#8 Ru
 
 ### Notifications
 
+Notifications are off by default. To turn them on, set `notify = { enabled = true }` in `setup()`.
+
 Notifications are sent after a short delay (`notify.delay`, 2 seconds by default). If Claude resumes in the meantime, nothing is sent. This covers the case where Claude finishes its turn while waiting for a background process and continues by itself when the process ends.
 
 A notification is skipped only when all of these hold:
@@ -331,7 +333,7 @@ require("claude-deck").setup({
         untitled = "(new task)",
     },
     notify = {
-        enabled = true,
+        enabled = false, -- desktop notifications are off by default
         states = { "waiting", "attention" },
         skip_when_watching = true,
         delay = 2000, -- milliseconds to wait before sending; 0 to send at once

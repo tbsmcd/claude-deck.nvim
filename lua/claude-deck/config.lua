@@ -41,7 +41,8 @@ M.defaults = {
         untitled = "(new task)",
     },
     notify = {
-        enabled = true,
+        -- Off by default; set enabled = true to get desktop notifications.
+        enabled = false,
         -- States that trigger a desktop notification.
         states = { "waiting", "attention" },
         -- Skip the notification when you are looking at that terminal.

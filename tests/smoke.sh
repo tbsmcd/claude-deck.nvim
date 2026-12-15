@@ -82,6 +82,8 @@ check "new below splits" "$(lua 'vim.json.encode(vim.fn.winlayout()[1])')" "col"
 hook 1 Stop '{}'
 check "notification for an unwatched terminal" "$(lua 'table.concat(_G.notifications, ";")')" "Claude: Waiting | Refactor the parser"
 
+check "notifications are off by default" "$(lua 'tostring(require("claude-deck.config").defaults.notify.enabled)')" "false"
+
 # ct list / ct read
 check "ct list" "$(NVIM="$SOCK" CLAUDE_DECK_ID=2 bin/ct list)" "#2 (you)"
 check "ct read" "$(NVIM="$SOCK" bin/ct read '#1' 2)" "## Claude"
